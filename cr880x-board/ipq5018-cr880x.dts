@@ -1,0 +1,264 @@
+/*
+ * CR880x (M79 A版) U-Boot control DTS — Q2/Q6 RESOLVED FROM SOURCE,
+ * Q1 PLACEHOLDER, Q3 PARTIAL — NOT YET BUILT — DO NOT FLASH
+ *
+ * Modeled on the H3C HW-B control DTS (ipq5018-h3c_rt3000-b.dts) in the
+ * FlyFish-go/H3C-NX30-Uboot tree (u-boot-2016/arch/arm/dts/).
+ * Node structure, property names, and constants (GPIO_8MA, GPIO_PULL_UP,
+ * GPIO_OE_DISABLE, etc.) are copied verbatim from the HW-B DTS.
+ *
+ * GPIO/switch values below are RESOLVED (see 06-q1-q6-resolution.md):
+ * two independent DTS files for this device family agree on every
+ * value — hzyitc ipq5000-ax3000.dts (commit ab1f9ffa) and kuncy7
+ * ipq5018-cr8806.dts (pinned 13e8bc9). H3C HW-B values that disagreed
+ * were replaced; H3C values that agreed were kept and are marked
+ * verified, not TODO.
+ *
+ * Still open (see 06-q1-q6-resolution.md):
+ *   Q1 SBL board ID — RESOLVED 2026-11-03: 0x08040000 confirmed from the
+ *     trigsoft U-Boot saved env (fw_printenv reports 8040000).
+ *     build-release.sh's X-letter ID must equal this value.
+ *   Q3 NAND — RESOLVED 2026-11-03 (dmesg): ESMT F50D1G41LB, Mfr 0xc8 /
+ *     Chip 0x11, page 2048, erase 128 KiB, spare 64, 128 MiB.
+ *     U-Boot stock-chain ECC is 8-bit, step 512 (kuncy7 comment);
+ *     the kernel driver's strength-4 BCH is a different layer and
+ *     must NOT be copied into the U-Boot row. NOT Winbond W25N01GW.
+ *   mac_pwr — H3C-specific GMAC power value, no CR880x counterpart
+ *     in either Linux DTS. Driver default or build-time check.
+ *
+ * Values that are NOT placeholders (verified needs):
+ *   - config_name "config@mp02.1", "config-mp02.1": matches the target
+ *     kernel FIT (aarch64 OpenWrt 6.18, single config config@mp02.1).
+ *     FIT config selection walks this list (see 03-boot-compatibility.md).
+ *   - compatible fallback "qca,ipq5018": SoC-family fallback (the
+ *     ipq5018_ name is a software family name, not the SoC).
+ *   - aliases console /serial@78AF000 and nand /nand-controller@79B0000:
+ *     SoC-standard addresses, same as H3C B/D.
+ *   - NAND node: QPIC controller enable + QSPI pinmux only; geometry/ECC
+ *     come from the QPIC descriptor + catalog, NOT from this DTS.
+ */
+
+/dts-v1/;
+
+#include "ipq5018-soc.dtsi"
+
+/ {
+	/* Display strings, distinct from every H3C HW-* string (the
+	 * U-Boot install gate matches on them; it will be re-keyed to
+	 * accept CR880X). */
+	host_name = "CR880X";
+	model = "Xiaomi CR880X (M79)";
+	/* Property NAME must stay "h3c,board-family": the failsafe
+	 * sysinfo code reads exactly this name for its display JSON.
+	 * The VALUE "CR880X" is confirmed (display + re-keyed gate input). */
+	h3c,board-family = "CR880X";
+	compatible = "xiaomi,cr880x", "qca,ipq5018";
+	/* CONFIRMED(Q1, 2026-11-03): trigsoft U-Boot saved env reports
+	 * 8040000, i.e. the CR880x SBL board ID IS 0x08040000
+	 * (same as H3C B/D). build-release.sh's DTB extraction requires
+	 * the table ID to equal the script's letter ID, so keep
+	 * them equal. */
+	machid = <0x08040000>;
+	/* NOT a placeholder: must match the target kernel FIT config. */
+	config_name = "config@mp02.1", "config-mp02.1";
+
+	aliases {
+		console = "/serial@78AF000";
+		nand = "/nand-controller@79B0000";
+	};
+
+	/* RESOLVED(Q2): RESET 25 / WPS 23, both active-low, pull-up,
+	 * OE disable. Verified in hzyitc ax3000 DTS (button_reset gpio25,
+	 * button_mesh gpio23) and kuncy7 cr8806 DTS (reset-button tlmm 25,
+	 * mesh-button tlmm 23). The boot-time reset sampling AND the web
+	 * recovery entry both depend on the reset GPIO being correct. */
+	keys {
+		compatible = "gpio-keys";
+
+		reset {
+			gpio = <25>;
+			func = <0>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_PULL_UP>;
+			oe = <GPIO_OE_DISABLE>;
+			active_level = <GPIO_ACTIVE_LOW>;
+		};
+
+		wps {
+			gpio = <23>;
+			func = <0>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_PULL_UP>;
+			oe = <GPIO_OE_DISABLE>;
+			active_level = <GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	/* RESOLVED(Q2): CR880x 4-LED scheme, all active-high. Verified in
+	 * hzyitc ax3000 DTS (led_system_blue 19, led_system_yellow 17,
+	 * led_internet_blue 22, led_internet_yellow 20) and kuncy7 cr8806
+	 * DTS (same four GPIOs). Note: no C consumer of the DTS leds node
+	 * was found in the H3C tree and CONFIG_LED is unset in the B/D
+	 * defconfigs — LED GPIOs are DTS-declared pin data only here;
+	 * the `out` values below are low-stakes (system blue kept HIGH,
+	 * matching kuncy7's default-state "on"). */
+	leds {
+		compatible = "gpio-leds";
+
+		system-blue {
+			label = "system_led", "blue:system";
+			gpio = <19>;
+			func = <0>;
+			out = <GPIO_OUT_HIGH>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_NO_PULL>;
+			oe = <GPIO_OE_ENABLE>;
+			active_level = <GPIO_ACTIVE_HIGH>;
+		};
+
+		system-yellow {
+			label = "system_led_yellow", "yellow:system";
+			gpio = <17>;
+			func = <0>;
+			out = <GPIO_OUT_LOW>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_NO_PULL>;
+			oe = <GPIO_OE_ENABLE>;
+			active_level = <GPIO_ACTIVE_HIGH>;
+		};
+
+		internet-blue {
+			label = "internet_led", "blue:internet";
+			gpio = <22>;
+			func = <0>;
+			out = <GPIO_OUT_LOW>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_NO_PULL>;
+			oe = <GPIO_OE_ENABLE>;
+			active_level = <GPIO_ACTIVE_HIGH>;
+		};
+
+		internet-yellow {
+			label = "internet_led_yellow", "yellow:internet";
+			gpio = <20>;
+			func = <0>;
+			out = <GPIO_OUT_LOW>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_NO_PULL>;
+			oe = <GPIO_OE_ENABLE>;
+			active_level = <GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	/* RESOLVED(Q2): UART RX 28 / TX 29, func 3. Verified in hzyitc
+	 * ax3000 DTS (blsp_uart0_pins: gpio28 RX, gpio29 TX) and kuncy7
+	 * cr8806 DTS (serial_0_pins: gpio28, gpio29). The H3C mux nodes
+	 * (blsp0_mux_uart_rx/tx, GPIO 20/21) have NO CR880x counterpart
+	 * in either DTS and are dropped — UART is GPIO 28/29 only. */
+	console: serial@78AF000 {
+		status = "ok";
+		serial_gpio {
+			blsp0_uart_rx {
+				gpio = <28>;
+				func = <3>;
+				pull = <GPIO_NO_PULL>;
+				drvstr = <GPIO_8MA>;
+				od_en = <GPIO_OD_DISABLE>;
+			};
+			blsp0_uart_tx {
+				gpio = <29>;
+				func = <3>;
+				pull = <GPIO_NO_PULL>;
+				drvstr = <GPIO_8MA>;
+				od_en = <GPIO_OD_DISABLE>;
+			};
+		};
+	};
+
+	nand: nand-controller@79B0000 {
+		status = "okay";
+		/* VERIFIED(Q2): QSPI NAND pins are identical in all three
+		 * trees (H3C HW-B, hzyitc ax3000, kuncy7 cr8806): DAT 4-7,
+		 * CS 8, CLK 9, all func 2. Copied verbatim.
+		 * No per-chip geometry/ECC here — that lives in the QPIC
+		 * descriptor + catalog (Q3: stock-chain ECC 8-bit, step 512;
+		 * chip JEDEC ID / model / spare still need the user's dmesg). */
+		nand_gpio {
+			qspi_dat3 {
+				gpio = <4>;
+				func = <2>;
+				pull = <GPIO_NO_PULL>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+			qspi_dat2 {
+				gpio = <5>;
+				func = <2>;
+				pull = <GPIO_NO_PULL>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+			qspi_dat1 {
+				gpio = <6>;
+				func = <2>;
+				pull = <GPIO_NO_PULL>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+			qspi_dat0 {
+				gpio = <7>;
+				func = <2>;
+				pull = <GPIO_NO_PULL>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+			qspi_cs_n {
+				gpio = <8>;
+				func = <2>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+			qspi_clk {
+				gpio = <9>;
+				func = <2>;
+				od_en = <GPIO_OD_DISABLE>;
+				drvstr = <GPIO_8MA>;
+			};
+		};
+	};
+
+	/* QCA8337 switch config.
+	 * RESOLVED(Q2/Q6): ext_mdio_gpio <36 37> and switch_gpio 26 are
+	 * verified in all three trees (hzyitc mdio1_pins mdc 36 / mdio 37
+	 * and reset_gpio 26; kuncy7 mdio1_pins 36/37 and reset-gpios 26).
+	 * gmac bases and GE-PHY address verified against hzyitc mac0
+	 * (0x39C00000, mdio0 phy 7) and mac1 (0x39D00000, SGMII).
+	 * switch_port_count / switch_phy_address CORRECTED from H3C's
+	 * <3> / <1 2 3> (H3C wiring: PHY0/4 disconnected) to CR880x
+	 * wiring: all four populated external PHYs <0 1 2 3> (LAN1-3 +
+	 * WAN). The driver loops over this array for PHY powerdown /
+	 * config / advertise / reset and for the link-up check, so
+	 * listing all populated PHYs is correct. PHY4 (GE CPU link) is
+	 * not a switch external port and stays out of the array.
+	 * Rescue LAN = eth1 = GMAC1 (0x39D00000, SGMII) -> QCA8337 CPU
+	 * port 6 -> LAN ports 1-3 (PHY 0-2); plug the rescue PC into a
+	 * LAN port, not WAN. See 06-q1-q6-resolution.md Q6. */
+	gmac_cfg {
+		ext_mdio_gpio = <36 37>;
+
+		gmac1_cfg {
+			unit = <0>;
+			base = <0x39C00000>;
+			phy_address = <7>;
+		};
+		gmac2_cfg {
+			unit = <1>;
+			base = <0x39D00000>;
+			mac_pwr = <0xaa545>;	/* TODO: H3C-specific value, no CR880x counterpart; driver default or build-time check */
+			s17c_switch_enable = <1>;
+			switch_port_count = <4>;
+			switch_phy_address = <0 1 2 3>;
+			switch_gpio = <26>;
+		};
+	};
+};
