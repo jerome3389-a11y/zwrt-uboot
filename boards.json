@@ -1,0 +1,32 @@
+[
+  {
+    "board": "cr880x-m79a",
+    "soc": "IPQ5018",
+    "status": "build-14, not flash-verified"
+  },
+  {
+    "board": "cr880x-m81",
+    "soc": "IPQ5018",
+    "status": "planned"
+  },
+  {
+    "board": "cr881x-b",
+    "soc": "IPQ5018",
+    "status": "planned"
+  },
+  {
+    "board": "jdcloud-re-ss-01",
+    "soc": "IPQ6000",
+    "status": "planned"
+  },
+  {
+    "board": "jdcloud-re-cs-02",
+    "soc": "IPQ6010",
+    "status": "planned"
+  },
+  {
+    "board": "xiaomi-ax3600",
+    "soc": "IPQ8071",
+    "status": "planned"
+  }
+]
