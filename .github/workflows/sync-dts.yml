@@ -1,0 +1,29 @@
+name: Sync DTS from upstream
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Clone upstream DTS
+        run: |
+          git clone --depth 1 -b main_nss_wifi_julius --filter=blob:none --sparse https://github.com/AgustinLorenzo/openwrt.git upstream
+          cd upstream && git sparse-checkout set target/linux/qualcommax/dts
+      - name: Copy DTS by SoC
+        run: |
+          for f in upstream/target/linux/qualcommax/dts/*.dts upstream/target/linux/qualcommax/dts/*.dtsi; do
+            name=$(basename "$f"); soc=${name%%-*}
+            mkdir -p "dts/$soc"; cp "$f" "dts/$soc/"
+          done
+          rm -rf upstream
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dts/
+          git diff --cached --quiet || git commit -m "Sync DTS from upstream" && git push
