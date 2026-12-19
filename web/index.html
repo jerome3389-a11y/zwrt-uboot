@@ -82,7 +82,7 @@ async function backup(){
   if(busy)return;busy=true;
   try{
     var r=await fetch('/backup',{method:'POST'});
-    if(!r.ok){show('Backup failed: '+r.status);return;}
+    if(!r.ok){show('Backup failed: '+r.status);busy=false;return;}
     var b=await r.blob();
     var a=document.createElement('a');
     a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
