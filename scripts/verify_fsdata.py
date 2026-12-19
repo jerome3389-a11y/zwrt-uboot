@@ -11,7 +11,7 @@ for name, body in arrays:
     try:
         d = zlib.decompressobj(31).decompress(data)
     except Exception as e:
-        print(name, 'gunzip error', e)
+        print(name, 'gunzip error', e, data[:16].hex())
         continue
     print(name, len(data), '->', len(d))
     if b'ZWRT U-Boot' in d:
