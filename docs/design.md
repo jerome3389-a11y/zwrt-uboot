@@ -5,8 +5,9 @@ web recovery, partition backup, write ART/CDT/MIBIB).
 
 ## Taken from other U-Boot projects
 
-- pepe2k/u-boot_mod: button-hold duration selects mode; partition
-  backup download; netconsole; writable env from web.
+- pepe2k/u-boot_mod: partition backup download; netconsole; writable
+  env from web. (Button-hold duration mode select: rejected by roy
+  2026-12-19.)
 - 0x5826 uboot-ipq60xx: JDCloud board support (now in base upstream).
 - trigsoft: single-purpose web flash page, nothing else to break.
 
