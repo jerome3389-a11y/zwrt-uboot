@@ -36,10 +36,13 @@ jobs:
         run: |
           set -e
           test -d upstream/bin
-          find upstream/bin -type f -exec sha256sum {} \; | tee upstream/bin/SHA256SUMS.txt
+          find upstream/bin -type f ! -name SHA256SUMS.txt ! -name PROVENANCE.txt -exec sha256sum {} \; | tee upstream/bin/SHA256SUMS.txt
           img=$(find upstream/bin -type f -size +100k | grep -i "${{ inputs.target }}" | head -1)
           test -n "$img" || { echo "FAIL: no non-empty U-Boot image"; exit 1; }
           echo "image: $img $(stat -c%s "$img") bytes"
+          if [ "${{ inputs.target }}" = "ipq50xx" ]; then
+            find upstream/bin -type f -size +100k | grep -qi xiaomi_cr8806 || { echo "FAIL: no CR8806 image"; exit 1; }
+          fi
           echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ inputs.target }}" > upstream/bin/PROVENANCE.txt
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
