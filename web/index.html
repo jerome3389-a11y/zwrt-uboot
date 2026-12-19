@@ -70,7 +70,8 @@ async function write(){
     fd.append('auto_reboot','false');
     if(token)fd.append('commit_token',token);
     show('Writing... do not power off.');
-    var r=await fetch('/write',{method:'POST',body:fd});
+    var ep=token?'/write':'/result';
+    var r=await fetch(ep,{method:'POST',body:fd});
     var j=await r.json().catch(function(){return{};});
     if(r.ok&&j.status==='success'){show('Written. Reboot to apply.');}
     else{show('Write failed: '+JSON.stringify(j));}
