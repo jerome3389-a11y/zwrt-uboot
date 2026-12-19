@@ -39,14 +39,15 @@ async function flash(){if(busy)return;busy=true;token=null;document.getElementBy
   show('Uploading...');
   var r=await fetch('/upload',{method:'POST',body:fd});
   var j=await r.json().catch(function(){return{};});
-  if(j.commit_token){
-    token=j.commit_token;
+  if(j.status==='success'){
+    token=(j.info&&j.info.commit_token)||null;
     document.getElementById('write').disabled=false;
     show('Verified. Press Write to flash.');
   }else{show('Rejected: '+JSON.stringify(j));}}catch(e){show('Upload error: '+e);}busy=false;
 }
-async function write(){if(busy||!token)return;busy=true;try{
+async function write(){if(busy)return;busy=true;try{
   var fd=new FormData();
+  fd.append('auto_reboot','false');
   if(token)fd.append('commit_token',token);
   show('Writing... do not power off.');
   var r=await fetch('/write',{method:'POST',body:fd});
