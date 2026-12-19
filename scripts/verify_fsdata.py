@@ -10,7 +10,7 @@ for name, body in arrays:
         continue
     try:
         if data[3] & 0x02:
-            data = data[:3] + bytes([data[3] & ~0x02]) + data[12:]
+            data = data[:3] + bytes([data[3] & ~0x02]) + data[4:10] + data[12:]
         d = zlib.decompressobj(31).decompress(data)
     except Exception as e:
         print(name, 'gunzip error', e, data[:16].hex())
