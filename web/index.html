@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>ZWRT U-Boot</title></head>
+<body>
+<h1>ZWRT U-Boot</h1>
+<form method="post" action="/flash" enctype="multipart/form-data">
+  <label>Target partition <select name="partition"></select></label>
+  <input type="file" name="image" required>
+  <button type="submit">Flash</button>
+</form>
+<form method="get" action="/backup"><button type="submit">Backup</button></form>
+<form method="post" action="/reboot"><button type="submit">Reboot</button></form>
+</body></html>
