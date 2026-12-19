@@ -179,8 +179,9 @@
     "hold_ms": null
   },
   "recovery_address": "192.168.1.1",
-  "status": "upstream build target only",
+  "status": "unverified",
   "machid": "0x8030201",
   "config_name": "config@cp03-c2",
-  "partitions_source": "roy device lsblk+fdisk 2026-12-19 (57.12GiB eMMC, rootfs expanded 512M; p26/p27 starts not captured)"
+  "partitions_source": "roy device lsblk+fdisk 2026-12-19 (57.12GiB eMMC, rootfs expanded 512M; p26/p27 starts not captured)",
+  "status_note": "upstream build target only"
 }
