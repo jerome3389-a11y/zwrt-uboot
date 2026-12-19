@@ -1,12 +1,12 @@
 {
   "board": "cr881x-b",
-  "model": "Xiaomi/小米 CR881x B-version",
+  "model": "Xiaomi/小米 CR8816/CR8818/CR8819 B-version",
   "soc": "IPQ5018",
-  "ram": null,
+  "ram": "256 MiB",
   "flash": {
-    "type": null,
-    "size": null,
-    "ecc_bits": null
+    "type": "SPI NAND ESMT F50D1G41LB",
+    "size": "128 MiB",
+    "ecc_bits": 4
   },
   "upstream_target": null,
   "partitions": [],
@@ -18,5 +18,6 @@
     "hold_ms": null
   },
   "recovery_address": null,
-  "status": "no support anywhere, not started"
+  "status": "web reports exist (baili233 uboot, leeinx guide); not started here",
+  "switch": "Motorcomm YT9215S, reset GPIO35, MDIO 0x1d"
 }
