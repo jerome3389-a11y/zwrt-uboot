@@ -3,26 +3,36 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Board target (upstream name)"
+        description: "Board target, or all"
         required: true
-        default: "jdcloud_re-ss-01"
-        type: choice
-        options:
-          - jdcloud_re-ss-01
-          - jdcloud_re-cs-02
-          - xiaomi_ax3600
-          - ipq50xx
+        default: "all"
+        type: string
 permissions:
   contents: write
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.gen.outputs.targets }}
     steps:
       - uses: actions/checkout@v4
       - name: Board gates
         run: python3 scripts/check.py
+      - id: gen
+        run: |
+          if [ "${{ matrix.target }}" = "all" ]; then
+            t=$(python3 -c "import json,glob;print(json.dumps(sorted({json.load(open(p))['upstream_target'] for p in glob.glob('boards/*/board.json') if '_template' not in p and json.load(open(p)).get('upstream_target')})))")
+          else
+            t='["${{ matrix.target }}"]'
+          fi
+          echo "targets=$t" >> $GITHUB_OUTPUT
+          echo "$t"
   build:
     needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ${{ fromJSON(needs.check.outputs.targets) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +52,7 @@ jobs:
         run: |
           cd upstream
           unset GITHUB_WORKSPACE
-          source ./build.sh build ${{ inputs.target }}
+          source ./build.sh build ${{ matrix.target }}
           echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> $GITHUB_ENV
       - name: Verify artifacts
         run: |
@@ -52,12 +62,12 @@ jobs:
           zip=$(find upstream/bin -name 'uboot-all-*.zip' | head -1)
           test -n "$zip" || { echo "FAIL: no uboot zip"; exit 1; }
           unzip -l "$zip" | tee upstream/bin/ZIP-CONTENTS.txt
-          pat="${{ inputs.target }}"
+          pat="${{ matrix.target }}"
           [ "$pat" = "ipq50xx" ] && pat="xiaomi_cr8806"
           grep -qi "$pat" upstream/bin/ZIP-CONTENTS.txt || { echo "FAIL: zip has no $pat image"; exit 1; }
-          echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ inputs.target }}" > upstream/bin/PROVENANCE.txt
+          echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ matrix.target }}" > upstream/bin/PROVENANCE.txt
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: zwrt-uboot-${{ inputs.target }}
+          name: zwrt-uboot-${{ matrix.target }}
           path: upstream/bin/
