@@ -37,7 +37,7 @@ jobs:
           set -e
           test -d upstream/bin
           find upstream/bin -type f -exec sha256sum {} \; | tee upstream/bin/SHA256SUMS.txt
-          img=$(find upstream/bin -type f \( -name '*.mbn' -o -name '*.elf' -o -name '*.bin' \) -size +100k | head -1)
+          img=$(find upstream/bin -type f -size +100k | grep -i "${{ inputs.target }}" | head -1)
           test -n "$img" || { echo "FAIL: no non-empty U-Boot image"; exit 1; }
           echo "image: $img $(stat -c%s "$img") bytes"
           echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ inputs.target }}" > upstream/bin/PROVENANCE.txt
