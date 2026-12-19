@@ -5,4 +5,4 @@ Upstream updates: bump pin, diff each overlay file against new upstream.
 
 | Overlay | Upstream path | Why |
 |---|---|---|
-| (none yet) | | |
+| src/tools/elftombn.py, mbn_tools.py | u-boot-2016/tools/ | missing upstream, from chenxin527/uboot-qsdk12.5-build |
