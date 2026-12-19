@@ -1,0 +1,22 @@
+{
+  "board": "cr881x-b",
+  "model": "Xiaomi/小米 CR881x B-version",
+  "soc": "IPQ5018",
+  "ram": null,
+  "flash": {
+    "type": null,
+    "size": null,
+    "ecc_bits": null
+  },
+  "upstream_target": null,
+  "partitions": [],
+  "slots": {
+    "mechanism": null
+  },
+  "button": {
+    "gpio": null,
+    "hold_ms": null
+  },
+  "recovery_address": null,
+  "status": "no support anywhere, not started"
+}
