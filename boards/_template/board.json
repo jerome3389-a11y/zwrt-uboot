@@ -1,0 +1,13 @@
+{
+  "board": "_template",
+  "model": "Vendor/厂商 Model 型号",
+  "soc": "IPQxxxx",
+  "ram": null,
+  "flash": {"type": null, "size": null, "ecc_bits": null},
+  "upstream_target": null,
+  "partitions": [],
+  "slots": {"mechanism": null},
+  "button": {"gpio": null, "hold_ms": null},
+  "recovery_address": null,
+  "status": "unverified"
+}
