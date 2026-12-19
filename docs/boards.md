@@ -14,14 +14,17 @@ Status marks: [verified] upstream or device, [unverified] not yet.
 - SoC IPQ6000, 512 MiB RAM, 1 GiB eMMC [verified]
 - Upstream target jdcloud_re-ss-01, build verified 2026-12-19
 - Install/flash path in this project: [unverified]
+- Upstream has no device page for this board (checked 2026-12-19): build target only, install unverified upstream
 
 ## JDCloud/京东云 AX6600 雅典娜 RE-CS-02
 - SoC IPQ6010, 1/2/4 GiB variants [unverified per variant]
 - Upstream target jdcloud_re-cs-02
+- Upstream has no device page for this board (checked 2026-12-19): build target only
 
 ## Xiaomi/小米 AX3600
 - SoC IPQ8071A, 512 MiB RAM, no USB [verified]
 - Upstream target xiaomi_ax3600; stock U-Boot kept in firmware project
+- Upstream has no device page for this board (checked 2026-12-19): build target only
 
 ## Not yet specified (must fill before any flash claim)
 - Per-board partition table: names, offsets, sizes, ART/CDT/MIBIB
