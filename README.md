@@ -7,6 +7,8 @@
 Minimal web U-Boot for ZWRT-supported routers. One page, four
 actions: flash any partition, backup, clear config, reboot. Fewest
 features, key functions only; a mistake must not brick the device.
+Once it works it almost never updates: stability first, and adding
+a new device stays easy.
 
 Base: [FlyFish-go/IPQ50XX-Uboot](https://github.com/FlyFish-go/IPQ50XX-Uboot)
 pinned at `6f1f3df8`, built per board via GitHub Actions. Our changes
@@ -40,6 +42,7 @@ path.
 
 ZWRT 支持路由器的极简 web U-Boot。一页四动作：刷任意分区、
 备份、清配置、重启。功能最少，只留关键功能；误操作不能变砖。
+成功之后几乎不更新：稳定优先，加新设备容易。
 
 底包：[FlyFish-go/IPQ50XX-Uboot](https://github.com/FlyFish-go/IPQ50XX-Uboot)
 钉在 `6f1f3df8`，GitHub Actions 按板编译。我们的改动在 `web/`
