@@ -42,7 +42,9 @@ jobs:
       - name: Overlay missing upstream tools (elftombn from chenxin527 uBootKit)
         run: cp src/tools/elftombn.py src/tools/mbn_tools.py upstream/u-boot-2016/tools/
       - name: Overlay web page (minimal four-action)
-        run: cp web/index.html upstream/u-boot-2016/failsafe/fsdata/index.html
+        run: |
+          cp web/index.html upstream/u-boot-2016/failsafe/fsdata/index.html
+          cp src/failsafe/makefsdata upstream/u-boot-2016/failsafe/makefsdata
       - name: Install deps
         run: |
           cd upstream
