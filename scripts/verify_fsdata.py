@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import re, gzip, sys
 src = open('upstream/u-boot-2016/failsafe/httpd-fsdata.c').read()
-nums = [int(x, 16) for x in re.findall(r'0x([0-9a-fA-F]{2})', src)]
+nums = [int(x, 16) for x in re.findall(r'0x([0-9a-fA-F]+)', src)]
 data = bytes(nums)
 i = 0; streams=0; texts=[]
 while True:
