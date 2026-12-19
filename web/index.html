@@ -1,13 +1,60 @@
 <!DOCTYPE html>
-<html lang="zh"><head><meta charset="utf-8"><title>ZWRT U-Boot</title></head>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZWRT U-Boot</title>
+<style>body{font-family:sans-serif;max-width:560px;margin:40px auto;padding:0 16px}
+section{border:1px solid #ccc;border-radius:8px;padding:16px;margin:16px 0}
+button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <body>
 <h1>ZWRT U-Boot</h1>
-<form method="post" action="/flash" enctype="multipart/form-data">
-  <label>Target partition <select name="partition"></select></label>
-  <input type="file" name="image" required>
-  <button type="submit">Flash</button>
-</form>
-<form method="get" action="/backup"><button type="submit">Backup</button></form>
-<form method="post" action="/clear-config"><button type="submit">Clear config</button></form>
-<form method="post" action="/reboot"><button type="submit">Reboot</button></form>
+<section><h2>Flash</h2>
+<select id="target">
+<option value="firmware">Firmware</option>
+<option value="uboot">U-Boot (APPSBL)</option>
+<option value="art">ART</option>
+<option value="cdt">CDT</option>
+<option value="ptable">Partition table (MIBIB/GPT)</option>
+<option value="simg">System image</option>
+<option value="initramfs">Initramfs (RAM boot)</option>
+<option value="oemdata">OEM data</option>
+</select><br>
+<input type="file" id="file"><br>
+<button onclick="flash()">Upload &amp; verify</button>
+<button id="write" onclick="write()" disabled>Write</button>
+<p id="status"></p></section>
+<section><h2>Backup</h2>
+<button onclick="post('/backup')">Download backup</button></section>
+<section><h2>Clear config</h2>
+<button onclick="post('/env/reset/all')">Clear config</button></section>
+<section><h2>Reboot</h2>
+<button onclick="post('/reboot')">Reboot</button></section>
+<script>
+var token=null;
+function show(t){document.getElementById('status').textContent=t;}
+async function flash(){
+  var f=document.getElementById('file').files[0];
+  if(!f){show('No file');return;}
+  var fd=new FormData();
+  fd.append(document.getElementById('target').value,f);
+  show('Uploading...');
+  var r=await fetch('/upload',{method:'POST',body:fd});
+  var j=await r.json().catch(function(){return{};});
+  if(j.status==='success'||j.commit_token){
+    token=j.commit_token||null;
+    document.getElementById('write').disabled=false;
+    show('Verified. Press Write to flash.');
+  }else{show('Rejected: '+JSON.stringify(j));}
+}
+async function write(){
+  var fd=new FormData();
+  if(token)fd.append('commit_token',token);
+  show('Writing... do not power off.');
+  var r=await fetch('/write',{method:'POST',body:fd});
+  show('Write response: '+r.status);
+}
+async function post(p){
+  var r=await fetch(p,{method:'POST'});
+  show(p+': '+r.status);
+}
+</script>
 </body></html>
