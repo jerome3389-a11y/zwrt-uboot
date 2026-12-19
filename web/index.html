@@ -10,7 +10,7 @@ button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <p>Back up APPSBL/APPSBL_1/ART before flashing. Writing the wrong
 partition or another unit's ART can brick the device.</p>
 <section><h2>Flash</h2>
-<select id="target">
+<select id="target" onchange="resetWrite()">
 <option value="firmware">Firmware</option>
 <option value="uboot">U-Boot (APPSBL)</option>
 <option value="art">ART</option>
@@ -20,7 +20,7 @@ partition or another unit's ART can brick the device.</p>
 <option value="initramfs">Initramfs (RAM boot)</option>
 <option value="oemdata">OEM data</option>
 </select><br>
-<input type="file" id="file"><br>
+<input type="file" id="file" onchange="resetWrite()"><br>
 <button onclick="flash()">Upload &amp; verify</button>
 <button id="write" onclick="write()" disabled>Write</button>
 <p id="status"></p></section>
@@ -39,13 +39,14 @@ partition or another unit's ART can brick the device.</p>
 </section></noscript>
 <script>
 var token=null,busy=false;
+function resetWrite(){token=null;document.getElementById('write').disabled=true;}
 function show(t){document.getElementById('status').textContent=t;}
 async function flash(){
   if(busy)return;busy=true;token=null;
   document.getElementById('write').disabled=true;
   try{
     var f=document.getElementById('file').files[0];
-    if(!f){show('No file');return;}
+    if(!f){show('No file');busy=false;return;}
     var fd=new FormData();
     fd.append(document.getElementById('target').value,f);
     show('Uploading...');
@@ -61,7 +62,8 @@ async function flash(){
 }
 async function write(){
   if(busy)return;
-  if(!confirm('Write to flash now? Do not power off.'))return;
+  var t=document.getElementById('target');var f=document.getElementById('file').files[0];
+  if(!confirm('Write '+t.options[t.selectedIndex].text+' ('+(f?f.name+' '+f.size+' bytes':'')+') now? Do not power off.'))return;
   busy=true;
   try{
     var fd=new FormData();
@@ -76,6 +78,7 @@ async function write(){
   token=null;document.getElementById('write').disabled=true;busy=false;
 }
 async function backup(){
+  if(busy)return;busy=true;
   try{
     var r=await fetch('/backup',{method:'POST'});
     if(!r.ok){show('Backup failed: '+r.status);return;}
@@ -84,10 +87,13 @@ async function backup(){
     a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
     show('Backup downloaded.');
   }catch(e){show('Backup error: '+e);}
+  busy=false;
 }
 async function post(p){
+  if(busy)return;busy=true;
   try{var r=await fetch(p,{method:'POST'});show(p+': '+r.status);}
   catch(e){show(p+' error: '+e);}
+  busy=false;
 }
 </script>
 </body></html>
