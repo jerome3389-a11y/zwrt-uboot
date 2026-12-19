@@ -24,11 +24,12 @@ jobs:
       - name: Install deps
         run: |
           cd upstream
-          sudo ./build.sh install_deps
-          ./build.sh check_deps
+          sudo env -u GITHUB_WORKSPACE ./build.sh install_deps
+          env -u GITHUB_WORKSPACE ./build.sh check_deps
       - name: Build
         run: |
           cd upstream
+          unset GITHUB_WORKSPACE
           source ./build.sh build ${{ inputs.target }}
           echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> $GITHUB_ENV
       - name: Upload artifacts
