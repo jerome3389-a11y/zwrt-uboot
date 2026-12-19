@@ -23,7 +23,7 @@ button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <button id="write" onclick="write()" disabled>Write</button>
 <p id="status"></p></section>
 <section><h2>Backup</h2>
-<button onclick="post('/backup')">Download backup</button></section>
+<button onclick="backup()">Download backup</button></section>
 <section><h2>Clear config</h2>
 <button onclick="post('/env/reset/all')">Clear config</button></section>
 <section><h2>Reboot</h2>
@@ -39,8 +39,8 @@ async function flash(){
   show('Uploading...');
   var r=await fetch('/upload',{method:'POST',body:fd});
   var j=await r.json().catch(function(){return{};});
-  if(j.status==='success'||j.commit_token){
-    token=j.commit_token||null;
+  if(j.commit_token){
+    token=j.commit_token;
     document.getElementById('write').disabled=false;
     show('Verified. Press Write to flash.');
   }else{show('Rejected: '+JSON.stringify(j));}
@@ -50,7 +50,18 @@ async function write(){
   if(token)fd.append('commit_token',token);
   show('Writing... do not power off.');
   var r=await fetch('/write',{method:'POST',body:fd});
-  show('Write response: '+r.status);
+  var j=await r.json().catch(function(){return{};});
+  if(r.ok&&(j.status==='success'||!j.status)){show('Written. Reboot to apply.');}
+  else{show('Write failed: '+JSON.stringify(j));}
+  token=null;document.getElementById('write').disabled=true;
+}
+async function backup(){
+  var r=await fetch('/backup',{method:'POST'});
+  if(!r.ok){show('Backup failed: '+r.status);return;}
+  var b=await r.blob();
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
+  show('Backup downloaded.');
 }
 async function post(p){
   var r=await fetch(p,{method:'POST'});
