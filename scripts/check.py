@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
 import json, glob, sys
-REQ = ["board","model","soc","upstream_target","status"]
-fail = 0
-files = sorted(glob.glob("boards/*/board.json"))
-if not files:
+REQ = ["board","soc","ram","flash","partitions","slots","button","status"]
+boards = [p for p in sorted(glob.glob("boards/*/board.json")) if "/_template/" not in p]
+if not boards:
     print("FAIL: no boards"); sys.exit(1)
-for f in files:
-    d = json.load(open(f))
-    for k in REQ:
-        if k not in d:
-            print(f"FAIL {f}: missing {k}"); fail = 1
-    if d.get("board") != f.split("/")[1]:
-        print(f"FAIL {f}: board name mismatch"); fail = 1
-print("FAIL" if fail else f"PASS {len(files)} boards")
-sys.exit(fail)
+bad = 0
+for p in boards:
+    try:
+        d = json.load(open(p))
+    except Exception as e:
+        print("FAIL", p, "invalid JSON:", e); bad += 1; continue
+    for f in REQ:
+        if f not in d:
+            print("FAIL", p, "missing", f); bad += 1
+    name = p.split("/")[1]
+    if d.get("board") != name:
+        print("FAIL", p, "board name mismatch", d.get("board")); bad += 1
+    if not isinstance(d.get("partitions"), list) or not d["partitions"]:
+        print("FAIL", p, "partitions empty"); bad += 1
+    if d.get("status") not in ("verified","unverified","planned"):
+        print("FAIL", p, "bad status", d.get("status")); bad += 1
+if bad:
+    print("FAIL", bad); sys.exit(1)
+print("PASS", len(boards), "boards")
