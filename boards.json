@@ -1,32 +1,8 @@
 [
-  {
-    "board": "cr880x-m79a",
-    "soc": "IPQ5018",
-    "status": "build-14, not flash-verified"
-  },
-  {
-    "board": "cr880x-m81",
-    "soc": "IPQ5018",
-    "status": "planned"
-  },
-  {
-    "board": "cr881x-b",
-    "soc": "IPQ5018",
-    "status": "planned"
-  },
-  {
-    "board": "jdcloud-re-ss-01",
-    "soc": "IPQ6000",
-    "status": "planned"
-  },
-  {
-    "board": "jdcloud-re-cs-02",
-    "soc": "IPQ6010",
-    "status": "planned"
-  },
-  {
-    "board": "xiaomi-ax3600",
-    "soc": "IPQ8071",
-    "status": "planned"
-  }
+  {"board": "cr880x-m79a", "model": "Xiaomi/小米 CR8806/CR8808/CR8809 M79A", "soc": "IPQ5018", "upstream_target": "ipq50xx", "status": "upstream verified (TTL install)"},
+  {"board": "cr880x-m81", "model": "Xiaomi/小米 CR8808 M81 / Redmi AX3000", "soc": "IPQ5018", "upstream_target": "ipq50xx", "status": "unverified, same DTS as CR8806 upstream"},
+  {"board": "cr881x-b", "model": "Xiaomi/小米 CR881x B-version", "soc": "IPQ5018", "upstream_target": null, "status": "no support anywhere, not started"},
+  {"board": "jdcloud-re-ss-01", "model": "JDCloud/京东云 AX1800 亚瑟 RE-SS-01", "soc": "IPQ6000", "upstream_target": "jdcloud_re-ss-01", "status": "upstream supported, build verified 2026-12-19"},
+  {"board": "jdcloud-re-cs-02", "model": "JDCloud/京东云 AX6600 雅典娜 RE-CS-02", "soc": "IPQ6010", "upstream_target": "jdcloud_re-cs-02", "status": "upstream supported"},
+  {"board": "xiaomi-ax3600", "model": "Xiaomi/小米 AX3600", "soc": "IPQ8071", "upstream_target": "xiaomi_ax3600", "status": "upstream supported"}
 ]
