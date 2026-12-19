@@ -29,9 +29,9 @@ button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <section><h2>Reboot</h2>
 <button onclick="post('/reboot')">Reboot</button></section>
 <script>
-var token=null;
+var token=null,busy=false;
 function show(t){document.getElementById('status').textContent=t;}
-async function flash(){
+async function flash(){if(busy)return;busy=true;token=null;document.getElementById('write').disabled=true;}catch(e){show('Write error: '+e);token=null;document.getElementById('write').disabled=true;}busy=false;try{
   var f=document.getElementById('file').files[0];
   if(!f){show('No file');return;}
   var fd=new FormData();
@@ -43,9 +43,9 @@ async function flash(){
     token=j.commit_token;
     document.getElementById('write').disabled=false;
     show('Verified. Press Write to flash.');
-  }else{show('Rejected: '+JSON.stringify(j));}
+  }else{show('Rejected: '+JSON.stringify(j));}}catch(e){show('Upload error: '+e);}busy=false;
 }
-async function write(){
+async function write(){if(busy||!token)return;busy=true;try{
   var fd=new FormData();
   if(token)fd.append('commit_token',token);
   show('Writing... do not power off.');
@@ -53,19 +53,21 @@ async function write(){
   var j=await r.json().catch(function(){return{};});
   if(r.ok&&(j.status==='success'||!j.status)){show('Written. Reboot to apply.');}
   else{show('Write failed: '+JSON.stringify(j));}
-  token=null;document.getElementById('write').disabled=true;
+  token=null;document.getElementById('write').disabled=true;}catch(e){show('Write error: '+e);token=null;document.getElementById('write').disabled=true;}busy=false;
 }
-async function backup(){
+async function backup(){try{
   var r=await fetch('/backup',{method:'POST'});
   if(!r.ok){show('Backup failed: '+r.status);return;}
   var b=await r.blob();
   var a=document.createElement('a');
   a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
-  show('Backup downloaded.');
+  show('Backup downloaded.');}catch(e){show('Backup error: '+e);}
 }
-async function post(p){
-  var r=await fetch(p,{method:'POST'});
-  show(p+': '+r.status);
-}
+async function post(p){try{var r=await fetch(p,{method:'POST'});show(p+': '+r.status);}catch(e){show(p+' error: '+e);}}
 </script>
+<noscript><section><h2>Flash (no JS)</h2>
+<form method="post" action="/upload" enctype="multipart/form-data">
+<input type="file" name="firmware"><button type="submit">Upload firmware</button></form>
+<form method="post" action="/reboot"><button type="submit">Reboot</button></form>
+</section></noscript>
 </body></html>
