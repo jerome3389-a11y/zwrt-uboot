@@ -65,8 +65,7 @@ jobs:
           pat="${{ matrix.target }}"
           [ "$pat" = "ipq50xx" ] && pat="xiaomi_cr8806"
           grep -qi "$pat" upstream/bin/ZIP-CONTENTS.txt || { echo "FAIL: zip has no $pat image"; exit 1; }
-          grep -q 'ZWRT U-Boot' upstream/u-boot-2016/failsafe/httpd-fsdata.c || { echo "FAIL: web page not in fsdata"; exit 1; }
-          echo "web page in fsdata: OK"
+          python3 scripts/verify_fsdata.py
           echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ matrix.target }}" > upstream/bin/PROVENANCE.txt
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
