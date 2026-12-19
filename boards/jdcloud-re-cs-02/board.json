@@ -11,14 +11,15 @@
   "upstream_target": "jdcloud_re-cs-02",
   "partitions": [],
   "slots": {
-    "mechanism": null
+    "mechanism": "dual APPSBL/APPSBL_1 on eMMC (0:APPSBL, 0:APPSBL_1), GPT dual-boot rootfs"
   },
   "button": {
     "gpio": 56,
     "hold_ms": null
   },
-  "recovery_address": null,
+  "recovery_address": "192.168.1.1",
   "status": "upstream build target only",
   "machid": "0x8030202",
-  "config_name": "config@cp03-c3"
+  "config_name": "config@cp03-c3",
+  "partitions_source": "web: gwrt.uk JDC flash guides (unverified on own device)"
 }
