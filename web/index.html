@@ -52,7 +52,7 @@ async function flash(){
     show('Uploading...');
     var r=await fetch('/upload',{method:'POST',body:fd});
     var j=await r.json().catch(function(){return{};});
-    if(j.status==='success'){
+    if(r.ok&&j.status==='success'){
       token=(j.info&&j.info.commit_token)||null;
       document.getElementById('write').disabled=false;
       show('Verified. Press Write to flash.');
