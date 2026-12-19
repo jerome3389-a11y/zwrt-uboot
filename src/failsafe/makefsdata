@@ -104,19 +104,19 @@ foreach $file (@files) {
 
         # 使用专用工具压缩 HTML/CSS/JavaScript 代码
         if ($file =~ /\.html?$/ && $html_minifier_available) {
-            $minified_temp = `html-minifier-terser --collapse-whitespace --remove-comments --remove-tag-whitespace --minify-css true --minify-js true $input_file 2>/dev/null`;
+            $minified_temp = `html-minifier-terser --collapse-whitespace --remove-comments --remove-tag-whitespace --minify-css true --minify-js true "$input_file" 2>/dev/null`;
             $minified_data = $minified_temp ? $minified_temp : $orig_data;
             $minified_size = length($minified_data);
             $uncompressed_data = $minified_data;
             print "    Minified $file: $orig_size -> $minified_size bytes (html-minifier-terser)\n";
         } elsif ($file =~ /\.css$/ && $css_cleaner_available) {
-            $minified_temp = `cleancss $input_file 2>/dev/null`;
+            $minified_temp = `cleancss "$input_file" 2>/dev/null`;
             $minified_data = $minified_temp ? $minified_temp : $orig_data;
             $minified_size = length($minified_data);
             $uncompressed_data = $minified_data;
             print "    Minified $file: $orig_size -> $minified_size bytes (clean-css)\n";
         } elsif ($file =~ /\.js$/ && $terser_available) {
-            $minified_temp = `terser $input_file --compress --mangle 2>/dev/null`;
+            $minified_temp = `terser "$input_file" --compress --mangle 2>/dev/null`;
             $minified_data = $minified_temp ? $minified_temp : $orig_data;
             $minified_size = length($minified_data);
             $uncompressed_data = $minified_data;
@@ -214,7 +214,7 @@ for ($i = 0; $i < @fvars; $i++) {
 }
 print(OUTPUT "};\n\n");
 
-print(OUTPUT "#define HTTPD_FS_ROOT file$fvars[$i - 1]\n");
+print(OUTPUT "#define HTTPD_FS_ROOT data$fvars[$i - 1]\n");
 print(OUTPUT "#define HTTPD_FS_NUMFILES $i\n");
 
 close(OUTPUT);
