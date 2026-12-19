@@ -82,3 +82,11 @@ User error:
   shows source size/hash and warns calibration data is per-unit.
 - Erasing the wrong partition: name + size + current content type shown
   before erase; backup offered first.
+
+## Implementation stage
+
+This document is the design contract. Format/magic/checksum/ECC/slot
+implementation specifics, the plain-HTML fallback, the status endpoint
+contract, and per-board partition/APPSBL/button/recovery parameters are
+filled in docs/boards.md and code as each board is implemented; no flash
+claim is made for a board until its row is complete and device-verified.
