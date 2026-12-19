@@ -109,7 +109,8 @@
     "hold_ms": null
   },
   "recovery_address": null,
-  "status": "web reports exist (baili233 uboot, leeinx guide); not started here",
+  "status": "unverified",
   "switch": "Motorcomm YT9215S, reset GPIO35, MDIO 0x1d",
-  "partitions_source": "B-version stock layout matches A (getpicion/leeinx web dumps: mtd10 APPSBLENV, mtd18/19 rootfs slots); unverified"
+  "partitions_source": "B-version stock layout matches A (getpicion/leeinx web dumps: mtd10 APPSBLENV, mtd18/19 rootfs slots); unverified",
+  "status_note": "web reports exist (baili233 uboot, leeinx guide); not started here"
 }
