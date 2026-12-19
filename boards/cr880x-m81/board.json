@@ -1,0 +1,22 @@
+{
+  "board": "cr880x-m81",
+  "model": "Xiaomi/小米 CR8808 M81",
+  "soc": "IPQ5018",
+  "ram": "256 MiB",
+  "flash": {
+    "type": "SPI NAND",
+    "size": "128 MiB",
+    "ecc_bits": null
+  },
+  "upstream_target": "ipq50xx",
+  "partitions": [],
+  "slots": {
+    "mechanism": "xiaomi-env"
+  },
+  "button": {
+    "gpio": null,
+    "hold_ms": null
+  },
+  "recovery_address": null,
+  "status": "unverified"
+}
