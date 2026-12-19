@@ -45,12 +45,12 @@ jobs:
           set -e
           test -d upstream/bin
           find upstream/bin -type f ! -name SHA256SUMS.txt ! -name PROVENANCE.txt -exec sha256sum {} \; | tee upstream/bin/SHA256SUMS.txt
-          img=$(find upstream/bin -type f -size +100k | grep -i "${{ inputs.target }}" | head -1)
-          test -n "$img" || { echo "FAIL: no artifact for target"; exit 1; }
-          echo "image: $img $(stat -c%s "$img") bytes"
-          if [ "${{ inputs.target }}" = "ipq50xx" ]; then
-            find upstream/bin -type f -size +100k | grep -qi xiaomi_cr8806 || { echo "FAIL: no CR8806 image"; exit 1; }
-          fi
+          zip=$(find upstream/bin -name 'uboot-all-*.zip' | head -1)
+          test -n "$zip" || { echo "FAIL: no uboot zip"; exit 1; }
+          unzip -l "$zip" | tee upstream/bin/ZIP-CONTENTS.txt
+          pat="${{ inputs.target }}"
+          [ "$pat" = "ipq50xx" ] && pat="xiaomi_cr8806"
+          grep -qi "$pat" upstream/bin/ZIP-CONTENTS.txt || { echo "FAIL: zip has no $pat image"; exit 1; }
           echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ inputs.target }}" > upstream/bin/PROVENANCE.txt
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
