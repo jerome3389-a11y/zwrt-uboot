@@ -17,7 +17,8 @@ web recovery, partition backup, write ART/CDT/MIBIB).
   A feature that is not needed to flash, back up, recover, or reboot
   does not ship.
 
-- One page. Three actions only: Flash firmware / Backup / Reboot.
+- One page. Four actions only: Flash (any partition) / Backup /
+  Clear config / Reboot.
 - No menus, no settings pages, no JavaScript frameworks.
 - Every action states what it writes, to which partition, before it runs.
 
