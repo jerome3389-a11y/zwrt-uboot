@@ -96,4 +96,4 @@ jobs:
           cp "$(find artifacts -name '*jdcloud_re-cs-02*.bin' | head -1)" rel/ZWRT-UBoot-RE-CS-02.bin
           cp "$(find artifacts -name '*xiaomi_ax3600*.bin' | head -1)" rel/ZWRT-UBoot-AX3600.bin
           ls -l rel
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "ZWRT U-Boot $tag" --notes "Upstream FlyFish-go/IPQ50XX-Uboot pinned 6f1f3df8. Minimal four-action web page. Not device-verified. Back up APPSBL/APPSBL_1/ART before flashing." --prerelease rel/*.bin
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "ZWRT U-Boot $tag" --notes "Upstream FlyFish-go/IPQ50XX-Uboot pinned 6f1f3df8. Minimal four-action web page. Not device-verified. Back up APPSBL/APPSBL_1/ART before flashing." rel/*.bin
