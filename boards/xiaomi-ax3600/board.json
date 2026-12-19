@@ -74,8 +74,9 @@
     "hold_ms": null
   },
   "recovery_address": "192.168.31.1",
-  "status": "upstream build target only",
+  "status": "unverified",
   "machid": "0x08010010",
   "config_name": "config@ac04",
-  "partitions_source": "smeminfo dump, dmesg.app AX3600 recovery (web, unverified on own device)"
+  "partitions_source": "smeminfo dump, dmesg.app AX3600 recovery (web, unverified on own device)",
+  "status_note": "upstream build target only"
 }
