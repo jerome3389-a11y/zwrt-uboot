@@ -22,7 +22,7 @@ for p in boards:
     if not isinstance(parts, list) or not parts:
         print("FAIL", p, "partitions empty"); bad += 1
     else:
-        names = [x.get("name") for x in parts if isinstance(x, dict)]
+        names = [x.get("name") if isinstance(x.get("name"), str) else None for x in parts if isinstance(x, dict)]
         if len(names) != len(parts) or any(not n for n in names):
             print("FAIL", p, "partition without name"); bad += 1
         if len(set(names)) != len(names):
