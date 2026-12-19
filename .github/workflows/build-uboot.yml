@@ -71,3 +71,19 @@ jobs:
         with:
           name: zwrt-uboot-${{ matrix.target }}
           path: upstream/bin/
+
+  release:
+    needs: build
+    if: inputs.target == 'all'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="uboot-$(date +%Y%m%d-%H%M)"
+          find artifacts -type f | sort
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "ZWRT U-Boot $tag" --notes "Upstream FlyFish-go/IPQ50XX-Uboot pinned 6f1f3df8. Minimal four-action web page. Not device-verified. Back up APPSBL/APPSBL_1/ART before flashing." --prerelease $(find artifacts -name '*.bin' -o -name 'SHA256SUMS.txt' -o -name 'PROVENANCE.txt' | tr '\n' ' ')
