@@ -16,7 +16,7 @@ with verified installs. ZWRT builds it per board via GitHub Actions
 | Xiaomi/小米 CR8808 (M81) | IPQ5018 | ipq50xx (xiaomi_cr8806) | unverified, same DTS upstream |
 | JDCloud/京东云 AX1800 亚瑟 (RE-SS-01) | IPQ6000 | jdcloud_re-ss-01 | upstream supported |
 | JDCloud/京东云 AX6600 雅典娜 (RE-CS-02) | IPQ6010 | jdcloud_re-cs-02 | upstream supported |
-| Xiaomi/小米 AX3600 | IPQ8071 | xiaomi_ax3600 | upstream supported |
+| Xiaomi/小米 AX3600 | IPQ8071A | xiaomi_ax3600 | upstream supported |
 
 The earlier self-ported build 14 (H3C NX30 base, never flashed) is
 superseded by the upstream verified builds; its porting docs stay in
