@@ -163,12 +163,14 @@
     {
       "index": 26,
       "name": "swap",
-      "size": "512M"
+      "size": "512M",
+      "start_sector": 2064418
     },
     {
       "index": 27,
       "name": "storage",
-      "size": "55.6G"
+      "size": "55.6G",
+      "start_sector": 3112994
     }
   ],
   "slots": {
@@ -182,6 +184,6 @@
   "status": "unverified",
   "machid": "0x8030201",
   "config_name": "config@cp03-c2",
-  "partitions_source": "roy device lsblk+fdisk 2026-12-19 (57.12GiB eMMC, rootfs expanded 512M; p26/p27 starts not captured)",
+  "partitions_source": "roy device lsblk+fdisk 2026-12-19 (57.12GiB eMMC, rootfs expanded 512M)",
   "status_note": "upstream build target only"
 }
