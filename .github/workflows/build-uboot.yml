@@ -1,0 +1,38 @@
+name: Build ZWRT U-Boot
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Board target"
+        required: true
+        default: "jdcloud_re-ss-01"
+        type: choice
+        options:
+          - jdcloud_re-ss-01
+          - jdcloud_re-cs-02
+          - xiaomi_ax3600
+          - ipq50xx
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone upstream base (FlyFish-go/IPQ50XX-Uboot)
+        run: git clone --depth 1 https://github.com/FlyFish-go/IPQ50XX-Uboot.git upstream
+      - name: Install deps
+        run: |
+          cd upstream
+          sudo ./build.sh install_deps
+          ./build.sh check_deps
+      - name: Build
+        run: |
+          cd upstream
+          source ./build.sh build ${{ inputs.target }}
+          echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> $GITHUB_ENV
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zwrt-uboot-${{ inputs.target }}
+          path: upstream/bin/
