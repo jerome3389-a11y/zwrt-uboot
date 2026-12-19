@@ -16,8 +16,18 @@ for p in boards:
     name = p.split("/")[1]
     if d.get("board") != name:
         print("FAIL", p, "board name mismatch", d.get("board")); bad += 1
-    if not isinstance(d.get("partitions"), list) or not d["partitions"]:
+    parts = d.get("partitions")
+    if not isinstance(parts, list) or not parts:
         print("FAIL", p, "partitions empty"); bad += 1
+    else:
+        names = [x.get("name") for x in parts if isinstance(x, dict)]
+        if len(names) != len(parts) or any(not n for n in names):
+            print("FAIL", p, "partition without name"); bad += 1
+        if len(set(names)) != len(names):
+            print("FAIL", p, "duplicate partition names"); bad += 1
+        for x in parts:
+            if not (x.get("size") or x.get("sectors")):
+                print("FAIL", p, "partition", x.get("name"), "no size"); bad += 1
     if d.get("status") not in ("verified","unverified","planned"):
         print("FAIL", p, "bad status", d.get("status")); bad += 1
 if bad:
