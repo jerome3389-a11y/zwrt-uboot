@@ -10,6 +10,8 @@ for p in boards:
         d = json.load(open(p))
     except Exception as e:
         print("FAIL", p, "invalid JSON:", e); bad += 1; continue
+    if not isinstance(d, dict):
+        print('FAIL', p, 'root not object'); bad += 1; continue
     for f in REQ:
         if f not in d:
             print("FAIL", p, "missing", f); bad += 1
@@ -26,6 +28,8 @@ for p in boards:
         if len(set(names)) != len(names):
             print("FAIL", p, "duplicate partition names"); bad += 1
         for x in parts:
+            if not isinstance(x, dict):
+                print('FAIL', p, 'partition not object'); bad += 1; continue
             if not (x.get("size") or x.get("sectors")):
                 print("FAIL", p, "partition", x.get("name"), "no size"); bad += 1
     if d.get("status") not in ("verified","unverified","planned"):
