@@ -4,8 +4,8 @@ Web U-Boot for ZWRT-supported routers: web recovery, dual-boot slot
 management, partition backup, flash any partition from the web page.
 
 Base: [FlyFish-go/IPQ50XX-Uboot](https://github.com/FlyFish-go/IPQ50XX-Uboot)
-(chenxin527 uBootKit lineage), which already supports every ZWRT board
-with verified installs. ZWRT builds it per board via GitHub Actions
+(chenxin527 uBootKit lineage), which supports the boards below
+(CR881x B-version excluded: no support anywhere). ZWRT builds it per board via GitHub Actions
 (`.github/workflows/build-uboot.yml`) and tracks upstream releases.
 
 ## Boards
@@ -19,8 +19,7 @@ with verified installs. ZWRT builds it per board via GitHub Actions
 | Xiaomi/小米 AX3600 | IPQ8071A | xiaomi_ax3600 | upstream supported |
 
 The earlier self-ported build 14 (H3C NX30 base, never flashed) is
-superseded by the upstream verified builds; its porting docs stay in
-`docs/cr880x/` for reference.
+superseded by the upstream verified builds; its porting docs are superseded.
 
 ## Reference
 
