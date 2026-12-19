@@ -7,6 +7,8 @@ section{border:1px solid #ccc;border-radius:8px;padding:16px;margin:16px 0}
 button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <body>
 <h1>ZWRT U-Boot</h1>
+<p>Back up APPSBL/APPSBL_1/ART before flashing. Writing the wrong
+partition or another unit's ART can brick the device.</p>
 <section><h2>Flash</h2>
 <select id="target">
 <option value="firmware">Firmware</option>
@@ -28,47 +30,64 @@ button{padding:8px 20px}select,input{margin:4px 0}</style></head>
 <button onclick="post('/env/reset/all')">Clear config</button></section>
 <section><h2>Reboot</h2>
 <button onclick="post('/reboot')">Reboot</button></section>
+<noscript><section><h2>No JavaScript</h2>
+<form method="post" action="/upload" enctype="multipart/form-data">
+<input type="file" name="firmware"><button type="submit">Upload firmware</button></form>
+<form method="post" action="/backup"><button type="submit">Backup</button></form>
+<form method="post" action="/env/reset/all"><button type="submit">Clear config</button></form>
+<form method="post" action="/reboot"><button type="submit">Reboot</button></form>
+</section></noscript>
 <script>
 var token=null,busy=false;
 function show(t){document.getElementById('status').textContent=t;}
-async function flash(){if(busy)return;busy=true;token=null;document.getElementById('write').disabled=true;}catch(e){show('Write error: '+e);token=null;document.getElementById('write').disabled=true;}busy=false;try{
-  var f=document.getElementById('file').files[0];
-  if(!f){show('No file');return;}
-  var fd=new FormData();
-  fd.append(document.getElementById('target').value,f);
-  show('Uploading...');
-  var r=await fetch('/upload',{method:'POST',body:fd});
-  var j=await r.json().catch(function(){return{};});
-  if(j.status==='success'){
-    token=(j.info&&j.info.commit_token)||null;
-    document.getElementById('write').disabled=false;
-    show('Verified. Press Write to flash.');
-  }else{show('Rejected: '+JSON.stringify(j));}}catch(e){show('Upload error: '+e);}busy=false;
+async function flash(){
+  if(busy)return;busy=true;token=null;
+  document.getElementById('write').disabled=true;
+  try{
+    var f=document.getElementById('file').files[0];
+    if(!f){show('No file');return;}
+    var fd=new FormData();
+    fd.append(document.getElementById('target').value,f);
+    show('Uploading...');
+    var r=await fetch('/upload',{method:'POST',body:fd});
+    var j=await r.json().catch(function(){return{};});
+    if(j.status==='success'){
+      token=(j.info&&j.info.commit_token)||null;
+      document.getElementById('write').disabled=false;
+      show('Verified. Press Write to flash.');
+    }else{show('Rejected: '+JSON.stringify(j));}
+  }catch(e){show('Upload error: '+e);}
+  busy=false;
 }
-async function write(){if(busy)return;busy=true;try{
-  var fd=new FormData();
-  fd.append('auto_reboot','false');
-  if(token)fd.append('commit_token',token);
-  show('Writing... do not power off.');
-  var r=await fetch('/write',{method:'POST',body:fd});
-  var j=await r.json().catch(function(){return{};});
-  if(r.ok&&(j.status==='success'||!j.status)){show('Written. Reboot to apply.');}
-  else{show('Write failed: '+JSON.stringify(j));}
-  token=null;document.getElementById('write').disabled=true;}catch(e){show('Write error: '+e);token=null;document.getElementById('write').disabled=true;}busy=false;
+async function write(){
+  if(busy)return;
+  if(!confirm('Write to flash now? Do not power off.'))return;
+  busy=true;
+  try{
+    var fd=new FormData();
+    fd.append('auto_reboot','false');
+    if(token)fd.append('commit_token',token);
+    show('Writing... do not power off.');
+    var r=await fetch('/write',{method:'POST',body:fd});
+    var j=await r.json().catch(function(){return{};});
+    if(r.ok&&j.status==='success'){show('Written. Reboot to apply.');}
+    else{show('Write failed: '+JSON.stringify(j));}
+  }catch(e){show('Write error: '+e);}
+  token=null;document.getElementById('write').disabled=true;busy=false;
 }
-async function backup(){try{
-  var r=await fetch('/backup',{method:'POST'});
-  if(!r.ok){show('Backup failed: '+r.status);return;}
-  var b=await r.blob();
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
-  show('Backup downloaded.');}catch(e){show('Backup error: '+e);}
+async function backup(){
+  try{
+    var r=await fetch('/backup',{method:'POST'});
+    if(!r.ok){show('Backup failed: '+r.status);return;}
+    var b=await r.blob();
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='backup.bin';a.click();
+    show('Backup downloaded.');
+  }catch(e){show('Backup error: '+e);}
 }
-async function post(p){try{var r=await fetch(p,{method:'POST'});show(p+': '+r.status);}catch(e){show(p+' error: '+e);}}
+async function post(p){
+  try{var r=await fetch(p,{method:'POST'});show(p+': '+r.status);}
+  catch(e){show(p+' error: '+e);}
+}
 </script>
-<noscript><section><h2>Flash (no JS)</h2>
-<form method="post" action="/upload" enctype="multipart/form-data">
-<input type="file" name="firmware"><button type="submit">Upload firmware</button></form>
-<form method="post" action="/reboot"><button type="submit">Reboot</button></form>
-</section></noscript>
 </body></html>
