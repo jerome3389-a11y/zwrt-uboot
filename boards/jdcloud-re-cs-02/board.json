@@ -59,8 +59,9 @@
     "hold_ms": null
   },
   "recovery_address": "192.168.1.1",
-  "status": "upstream build target only",
+  "status": "unverified",
   "machid": "0x8030202",
   "config_name": "config@cp03-c3",
-  "partitions_source": "web TTL mmc dumps (hiwbb/bilibili/godsun), unverified on own device"
+  "partitions_source": "web TTL mmc dumps (hiwbb/bilibili/godsun), unverified on own device",
+  "status_note": "upstream build target only"
 }
