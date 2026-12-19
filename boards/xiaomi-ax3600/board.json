@@ -14,9 +14,11 @@
     "mechanism": null
   },
   "button": {
-    "gpio": null,
+    "gpio": 34,
     "hold_ms": null
   },
   "recovery_address": null,
-  "status": "upstream build target only"
+  "status": "upstream build target only",
+  "machid": "0x08010010",
+  "config_name": "config@ac04"
 }
