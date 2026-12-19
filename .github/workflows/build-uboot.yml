@@ -20,8 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Clone upstream base (FlyFish-go/IPQ50XX-Uboot)
-        run: git clone https://github.com/FlyFish-go/IPQ50XX-Uboot.git upstream
-          cd upstream && git checkout 6f1f3df809762637b70ad2c5374f5adacb31267c
+        run: mkdir upstream && cd upstream && git init -q && git remote add origin https://github.com/FlyFish-go/IPQ50XX-Uboot.git && git fetch --depth 1 origin 6f1f3df809762637b70ad2c5374f5adacb31267c && git checkout -q FETCH_HEAD
       - name: Install deps
         run: |
           cd upstream
