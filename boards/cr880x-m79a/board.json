@@ -112,6 +112,6 @@
   "status": "verified",
   "machid": "0x8040000",
   "config_name": "config@mp02.1",
-  "partitions_source": "CR8808 M79 stock /proc/mtd, right.com.cn + cnblogs (web, unverified on own device)",
+  "partitions_source": "roy confirmed 2026-11-05 M81 partitions = M79; stock /proc/mtd layout",
   "status_note": "upstream verified (TTL install)"
 }
