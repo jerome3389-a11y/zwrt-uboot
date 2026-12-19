@@ -18,8 +18,9 @@ web recovery, partition backup, write ART/CDT/MIBIB).
 
 ## Safety rules (safest)
 
-- Never write SBL1/ART by default; ART/CDT/MIBIB writes require typing
-  the partition name to confirm.
+- Full partition access stays: read/write any partition including
+  ART/CDT/MIBIB from the web page. Safety means a mistake does not
+  brick the device, not that functions are removed.
 - Upload is verified before writing: size against partition, magic/
   format check, SHA256 shown; mismatch refuses.
 - Dual slots: flashing writes the inactive slot; the running system
@@ -28,6 +29,9 @@ web recovery, partition backup, write ART/CDT/MIBIB).
   any write, and warns when skipped.
 - No silent fallback: a failed write reports the exact step and leaves
   the previous slot selected.
+- The recovery page itself must always be reachable: button-hold at
+  power-on enters it regardless of firmware state, and a bad firmware
+  flash never takes the bootloader down with it.
 
 ## Boards
 
