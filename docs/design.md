@@ -38,3 +38,47 @@ web recovery, partition backup, write ART/CDT/MIBIB).
 CR8806/CR8808/CR8809 (M79A verified upstream; M81 unverified),
 JDCloud RE-SS-01 / RE-CS-02, Xiaomi AX3600. CR881x B-version: no
 support anywhere yet, not started.
+
+## Failure modes: every case must end recoverable
+
+Transfer:
+- Network drop mid-upload: partial image never written; upload goes to
+  RAM first, write starts only after full receipt + checksum match.
+- Browser closed / refreshed mid-write: write continues in U-Boot or
+  aborts cleanly; page state is not the source of truth, status is
+  queryable after reconnect.
+- Wrong file (other board, other partition, truncated, vendor package):
+  magic/model/size checks refuse before any erase.
+- File larger than partition: refuse, never truncate-write.
+
+Storage:
+- Bad NAND block during write: skip/replace per ECC, verify by readback;
+  readback mismatch marks the slot bad and keeps the old slot selected.
+- Power loss mid-erase/write: inactive slot is sacrificial; boot
+  selection only flips after a fully verified write.
+- ECC mismatch (4-bit vs 8-bit boards): detect from flash, refuse a
+  mismatched image instead of writing unreadable data.
+- Worn flash / grown bad blocks: report count, still boot recovery.
+
+Boot:
+- New firmware does not boot: watchdog/boot counter falls back to the
+  previous slot or the recovery page, no TTL needed.
+- Corrupt env: defaults load, recovery page still reachable.
+- Both slots bad: button-hold recovery page still runs from U-Boot;
+  only a corrupted U-Boot itself needs TTL/programmer, so U-Boot
+  self-update writes the inactive APPSBL slot and verifies first.
+
+Web UI:
+- Page bug / JS error: plain HTML form fallback, no JS required for
+  flash/backup/reboot.
+- Double submit / double click: single-flight lock, second request
+  returns current status.
+- Stale page after reboot: status endpoint answers with real state,
+  not cached success.
+- Wrong IP / DHCP conflict: fixed recovery address, documented.
+
+User error:
+- Flashing ART from another unit: allowed (full access), but the page
+  shows source size/hash and warns calibration data is per-unit.
+- Erasing the wrong partition: name + size + current content type shown
+  before erase; backup offered first.
