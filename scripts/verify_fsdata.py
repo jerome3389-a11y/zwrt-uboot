@@ -9,7 +9,7 @@ while True:
     if i < 0:
         break
     try:
-        d = gzip.decompress(data[i:]); streams+=1; texts.append(d)
+        d = gzip.GzipFile(fileobj=__import__('io').BytesIO(data[i:])).read(); streams+=1; texts.append(d)
         if b'ZWRT U-Boot' in d:
             print('web page in fsdata: OK', len(d))
             sys.exit(0)
