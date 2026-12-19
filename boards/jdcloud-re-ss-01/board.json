@@ -13,127 +13,152 @@
     {
       "index": 1,
       "name": "0:SBL1",
-      "size": "768K"
+      "size": "768K",
+      "start_sector": 34
     },
     {
       "index": 2,
       "name": "0:BOOTCONFIG",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 1570
     },
     {
       "index": 3,
       "name": "0:BOOTCONFIG1",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 2082
     },
     {
       "index": 4,
       "name": "0:QSEE",
-      "size": "1.8M"
+      "size": "1.8M",
+      "start_sector": 2594
     },
     {
       "index": 5,
       "name": "0:QSEE_1",
-      "size": "1.8M"
+      "size": "1.8M",
+      "start_sector": 6178
     },
     {
       "index": 6,
       "name": "0:DEVCFG",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 9762
     },
     {
       "index": 7,
       "name": "0:DEVCFG_1",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 10274
     },
     {
       "index": 8,
       "name": "0:RPM",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 10786
     },
     {
       "index": 9,
       "name": "0:RPM_1",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 11298
     },
     {
       "index": 10,
       "name": "0:CDT",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 11810
     },
     {
       "index": 11,
       "name": "0:CDT_1",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 12322
     },
     {
       "index": 12,
       "name": "0:APPSBLENV",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 12834
     },
     {
       "index": 13,
       "name": "0:APPSBL",
-      "size": "640K"
+      "size": "640K",
+      "start_sector": 13346
     },
     {
       "index": 14,
       "name": "0:APPSBL_1",
-      "size": "640K"
+      "size": "640K",
+      "start_sector": 14626
     },
     {
       "index": 15,
       "name": "0:ART",
-      "size": "256K"
+      "size": "256K",
+      "start_sector": 15906
     },
     {
       "index": 16,
       "name": "0:HLOS",
-      "size": "6M"
+      "size": "6M",
+      "start_sector": 16418
     },
     {
       "index": 17,
       "name": "0:HLOS_1",
-      "size": "6M"
+      "size": "6M",
+      "start_sector": 28706
     },
     {
       "index": 18,
       "name": "rootfs",
-      "size": "512M"
+      "size": "512M",
+      "start_sector": 40994
     },
     {
       "index": 19,
       "name": "0:WIFIFW",
-      "size": "4M"
+      "size": "4M",
+      "start_sector": 1089570
     },
     {
       "index": 20,
       "name": "rootfs_1",
-      "size": "60M"
+      "size": "60M",
+      "start_sector": 1097762
     },
     {
       "index": 21,
       "name": "0:WIFIFW_1",
-      "size": "4M"
+      "size": "4M",
+      "start_sector": 1220642
     },
     {
       "index": 22,
       "name": "rootfs_data",
-      "size": "20M"
+      "size": "20M",
+      "start_sector": 1228834
     },
     {
       "index": 23,
       "name": "0:ETHPHYFW",
-      "size": "512K"
+      "size": "512K",
+      "start_sector": 1269794
     },
     {
       "index": 24,
       "name": "plugin",
-      "size": "87.5M"
+      "size": "87.5M",
+      "start_sector": 1270818
     },
     {
       "index": 25,
       "name": "log",
-      "size": "300M"
+      "size": "300M",
+      "start_sector": 1450018
     },
     {
       "index": 26,
@@ -157,5 +182,5 @@
   "status": "upstream build target only",
   "machid": "0x8030201",
   "config_name": "config@cp03-c2",
-  "partitions_source": "roy device lsblk 2026-12-19 (57.1G eMMC, rootfs expanded to 512M)"
+  "partitions_source": "roy device lsblk+fdisk 2026-12-19 (57.12GiB eMMC, rootfs expanded 512M; p26/p27 starts not captured)"
 }
