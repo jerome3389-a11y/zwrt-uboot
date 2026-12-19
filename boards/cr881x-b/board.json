@@ -9,9 +9,100 @@
     "ecc_bits": 4
   },
   "upstream_target": null,
-  "partitions": [],
+  "partitions": [
+    {
+      "name": "0:SBL1",
+      "offset": "0x0",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:MIBIB",
+      "offset": "0x80000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:BOOTCONFIG",
+      "offset": "0x100000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:BOOTCONFIG1",
+      "offset": "0x140000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:QSEE",
+      "offset": "0x180000",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:QSEE_1",
+      "offset": "0x280000",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:DEVCFG",
+      "offset": "0x380000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:DEVCFG_1",
+      "offset": "0x3c0000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:CDT",
+      "offset": "0x400000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:CDT_1",
+      "offset": "0x440000",
+      "size": "0x40000"
+    },
+    {
+      "name": "0:APPSBLENV",
+      "offset": "0x480000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:APPSBL",
+      "offset": "0x500000",
+      "size": "0x140000"
+    },
+    {
+      "name": "0:APPSBL_1",
+      "offset": "0x640000",
+      "size": "0x140000"
+    },
+    {
+      "name": "0:ART",
+      "offset": "0x780000",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:TRAINING",
+      "offset": "0x880000",
+      "size": "0x80000"
+    },
+    {
+      "name": "bdata",
+      "offset": "0x900000",
+      "size": "0x80000"
+    },
+    {
+      "name": "rootfs",
+      "offset": "0xa80000",
+      "size": "0x2400000"
+    },
+    {
+      "name": "rootfs_1",
+      "offset": "0x2e80000",
+      "size": "0x2400000"
+    }
+  ],
   "slots": {
-    "mechanism": null
+    "mechanism": "xiaomi-env"
   },
   "button": {
     "gpio": null,
@@ -19,5 +110,6 @@
   },
   "recovery_address": null,
   "status": "web reports exist (baili233 uboot, leeinx guide); not started here",
-  "switch": "Motorcomm YT9215S, reset GPIO35, MDIO 0x1d"
+  "switch": "Motorcomm YT9215S, reset GPIO35, MDIO 0x1d",
+  "partitions_source": "B-version stock layout matches A (getpicion/leeinx web dumps: mtd10 APPSBLENV, mtd18/19 rootfs slots); unverified"
 }
