@@ -31,6 +31,8 @@ jobs:
           mkdir upstream && cd upstream && git init -q && git remote add origin https://github.com/FlyFish-go/IPQ50XX-Uboot.git && git fetch --depth 1 origin 6f1f3df809762637b70ad2c5374f5adacb31267c && git checkout -q FETCH_HEAD
       - name: Overlay missing upstream tools (elftombn from chenxin527 uBootKit)
         run: cp src/tools/elftombn.py src/tools/mbn_tools.py upstream/u-boot-2016/tools/
+      - name: Overlay web page (minimal four-action)
+        run: cp web/index.html upstream/u-boot-2016/failsafe/fsdata/index.html
       - name: Install deps
         run: |
           cd upstream
