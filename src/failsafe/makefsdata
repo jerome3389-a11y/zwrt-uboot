@@ -1,5 +1,6 @@
 #!/usr/bin/perl
-use IO::Compress::Gzip qw(gzip);
+use IO::Compress::RawDeflate qw(rawdeflate);
+use Compress::Raw::Zlib qw(crc32);
 
 # O= builds must write generated data into their own object directory.
 $output_path = defined($ARGV[0]) ? $ARGV[0] : "httpd-fsdata.c";
@@ -130,8 +131,14 @@ foreach $file (@files) {
 
         # 对文本文件进行gzip压缩
         if ($file =~ /\.(html|css|js|txt|xml|json)$/) {
-            my $gzipped_data;
-            gzip \$uncompressed_data => \$gzipped_data, Time => 0, HeaderCRC => 0, TextFlag => 0;
+            my $deflated_data;
+            rawdeflate \$uncompressed_data => \$deflated_data
+                or die "Could not deflate $file\n";
+            my $gzipped_data =
+                "\x1f\x8b\x08\x00" . pack("V", 0) . "\x00\xff" .
+                $deflated_data .
+                pack("V", crc32($uncompressed_data)) .
+                pack("V", $uncompressed_size & 0xffffffff);
             $gzip_size = length($gzipped_data);
             $final_size = $gzip_size;
             $is_gzip = 1;
@@ -144,7 +151,7 @@ foreach $file (@files) {
                 if ($i == 0) {
                     print(OUTPUT "\t");
                 }
-                printf(OUTPUT "%#02x, ", unpack("C", substr($gzipped_data, $j, 1)));
+                printf(OUTPUT "0x%02x, ", unpack("C", substr($gzipped_data, $j, 1)));
                 $i++;
                 if ($i == 10) {
                     print(OUTPUT "\n");
@@ -162,7 +169,7 @@ foreach $file (@files) {
                 if ($i == 0) {
                     print(OUTPUT "\t");
                 }
-                printf(OUTPUT "%#02x, ", unpack("C", substr($uncompressed_data, $j, 1)));
+                printf(OUTPUT "0x%02x, ", unpack("C", substr($uncompressed_data, $j, 1)));
                 $i++;
                 if ($i == 10) {
                     print(OUTPUT "\n");
