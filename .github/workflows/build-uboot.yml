@@ -90,4 +90,4 @@ jobs:
           tag="uboot-$(date +%Y%m%d-%H%M)"
           find artifacts -type f | sort
           for d in artifacts/*/; do n=$(basename $d); mv $d/SHA256SUMS.txt $d/$n-SHA256SUMS.txt 2>/dev/null; mv $d/PROVENANCE.txt $d/$n-PROVENANCE.txt 2>/dev/null; done
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "ZWRT U-Boot $tag" --notes "Upstream FlyFish-go/IPQ50XX-Uboot pinned 6f1f3df8. Minimal four-action web page. Not device-verified. Back up APPSBL/APPSBL_1/ART before flashing." --prerelease $(find artifacts -name '*.bin' -o -name '*SHA256SUMS.txt' -o -name '*PROVENANCE.txt' | tr '\n' ' ')
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --title "ZWRT U-Boot $tag" --notes "Upstream FlyFish-go/IPQ50XX-Uboot pinned 6f1f3df8. Minimal four-action web page. Not device-verified. Back up APPSBL/APPSBL_1/ART before flashing." --prerelease $(find artifacts -name '*.bin' | grep -E 'xiaomi_cr8806|jdcloud_re-ss-01|jdcloud_re-cs-02|xiaomi_ax3600' | tr '\n' ' ')
