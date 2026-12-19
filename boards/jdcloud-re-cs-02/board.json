@@ -9,7 +9,48 @@
     "ecc_bits": null
   },
   "upstream_target": "jdcloud_re-cs-02",
-  "partitions": [],
+  "partitions": [
+    {
+      "name": "0:APPSBLENV",
+      "sector_offset": "0x3222",
+      "sectors": "0x200"
+    },
+    {
+      "name": "0:APPSBL",
+      "sector_offset": "0x3422",
+      "sectors": "0x500"
+    },
+    {
+      "name": "0:APPSBL_1",
+      "sector_offset": "0x3922",
+      "sectors": "0x500"
+    },
+    {
+      "name": "0:ART",
+      "sector_offset": "0x3e22",
+      "sectors": "0x200"
+    },
+    {
+      "name": "0:HLOS",
+      "sector_offset": "0x4022",
+      "sectors": "0x3000"
+    },
+    {
+      "name": "0:HLOS_1",
+      "sector_offset": "0x7022",
+      "sectors": "0x3000"
+    },
+    {
+      "name": "rootfs",
+      "sector_offset": "0xa022",
+      "sectors": "0x1e000"
+    },
+    {
+      "name": "rootfs_1",
+      "sector_offset": "0x2a022",
+      "sectors": "0x1e000"
+    }
+  ],
   "slots": {
     "mechanism": "dual APPSBL/APPSBL_1 on eMMC (0:APPSBL, 0:APPSBL_1), GPT dual-boot rootfs"
   },
@@ -21,5 +62,5 @@
   "status": "upstream build target only",
   "machid": "0x8030202",
   "config_name": "config@cp03-c3",
-  "partitions_source": "web: gwrt.uk JDC flash guides (unverified on own device)"
+  "partitions_source": "web TTL mmc dumps (hiwbb/bilibili/godsun), unverified on own device"
 }
