@@ -1,0 +1,22 @@
+{
+  "board": "jdcloud-re-ss-01",
+  "model": "JDCloud/京东云 AX1800 亚瑟 RE-SS-01",
+  "soc": "IPQ6000",
+  "ram": "512 MiB",
+  "flash": {
+    "type": "eMMC",
+    "size": "1 GiB",
+    "ecc_bits": null
+  },
+  "upstream_target": "jdcloud_re-ss-01",
+  "partitions": [],
+  "slots": {
+    "mechanism": null
+  },
+  "button": {
+    "gpio": null,
+    "hold_ms": null
+  },
+  "recovery_address": null,
+  "status": "upstream build target only"
+}
