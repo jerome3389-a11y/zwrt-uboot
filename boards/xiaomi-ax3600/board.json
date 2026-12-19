@@ -1,0 +1,22 @@
+{
+  "board": "xiaomi-ax3600",
+  "model": "Xiaomi/小米 AX3600",
+  "soc": "IPQ8071A",
+  "ram": "512 MiB",
+  "flash": {
+    "type": "NAND",
+    "size": null,
+    "ecc_bits": null
+  },
+  "upstream_target": "xiaomi_ax3600",
+  "partitions": [],
+  "slots": {
+    "mechanism": null
+  },
+  "button": {
+    "gpio": null,
+    "hold_ms": null
+  },
+  "recovery_address": null,
+  "status": "upstream build target only"
+}
