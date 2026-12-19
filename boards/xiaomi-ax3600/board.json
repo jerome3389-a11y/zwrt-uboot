@@ -9,7 +9,63 @@
     "ecc_bits": null
   },
   "upstream_target": "xiaomi_ax3600",
-  "partitions": [],
+  "partitions": [
+    {
+      "name": "0:SBL1",
+      "offset": "0x0",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:MIBIB",
+      "offset": "0x100000",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:QSEE",
+      "offset": "0x200000",
+      "size": "0x300000"
+    },
+    {
+      "name": "0:DEVCFG",
+      "offset": "0x500000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:RPM",
+      "offset": "0x580000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:CDT",
+      "offset": "0x600000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:APPSBLENV",
+      "offset": "0x680000",
+      "size": "0x80000"
+    },
+    {
+      "name": "0:APPSBL",
+      "offset": "0x700000",
+      "size": "0x100000"
+    },
+    {
+      "name": "0:ART",
+      "offset": "0x800000",
+      "size": "0x80000"
+    },
+    {
+      "name": "bdata",
+      "offset": "0x880000",
+      "size": "0x80000"
+    },
+    {
+      "name": "rootfs",
+      "offset": "0xa00000",
+      "size": "0x23c0000"
+    }
+  ],
   "slots": {
     "mechanism": null
   },
@@ -17,8 +73,9 @@
     "gpio": 34,
     "hold_ms": null
   },
-  "recovery_address": null,
+  "recovery_address": "192.168.31.1",
   "status": "upstream build target only",
   "machid": "0x08010010",
-  "config_name": "config@ac04"
+  "config_name": "config@ac04",
+  "partitions_source": "smeminfo dump, dmesg.app AX3600 recovery (web, unverified on own device)"
 }
