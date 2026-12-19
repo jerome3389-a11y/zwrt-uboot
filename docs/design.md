@@ -13,6 +13,10 @@ web recovery, partition backup, write ART/CDT/MIBIB).
 
 ## Interface rules (simplest)
 
+- Fewest features possible; only key functions stay (roy, 2026-12-19).
+  A feature that is not needed to flash, back up, recover, or reboot
+  does not ship.
+
 - One page. Three actions only: Flash firmware / Backup / Reboot.
 - No menus, no settings pages, no JavaScript frameworks.
 - Every action states what it writes, to which partition, before it runs.
