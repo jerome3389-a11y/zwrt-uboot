@@ -1,0 +1,22 @@
+{
+  "board": "cr880x-m79a",
+  "model": "Xiaomi/小米 CR8806/CR8808/CR8809 M79A",
+  "soc": "IPQ5018",
+  "ram": "256 MiB",
+  "flash": {
+    "type": "SPI NAND ESMT F50D1G41LB",
+    "size": "128 MiB",
+    "ecc_bits": 4
+  },
+  "upstream_target": "ipq50xx",
+  "partitions": [],
+  "slots": {
+    "mechanism": "xiaomi-env"
+  },
+  "button": {
+    "gpio": 25,
+    "hold_ms": null
+  },
+  "recovery_address": "192.168.1.1",
+  "status": "upstream verified (TTL install)"
+}
