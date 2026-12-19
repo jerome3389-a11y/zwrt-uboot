@@ -27,3 +27,13 @@ zwrt-uboot/
 - Upstream pinned by commit; overlay files listed in src/OVERLAY.md
   with upstream path each replaces.
 - check.py gates run pre-push and at build start; empty = FAIL.
+
+## Adding new hardware
+
+1. Copy boards/_template/ to boards/<new-board>/, fill board.json.
+2. Drop the board DTS in boards/<new-board>/dts/.
+3. check.py validates board.json against schema; missing fields FAIL
+   with the field named.
+4. Workflow matrix is generated from boards/*/board.json: a new board
+   directory is a new build target, no workflow edit.
+5. Status starts "unverified"; only device test promotes it.
