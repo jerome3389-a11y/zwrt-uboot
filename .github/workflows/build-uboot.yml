@@ -20,7 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Clone upstream base (FlyFish-go/IPQ50XX-Uboot)
-        run: git clone --depth 1 https://github.com/FlyFish-go/IPQ50XX-Uboot.git upstream
+        run: git clone https://github.com/FlyFish-go/IPQ50XX-Uboot.git upstream
+          cd upstream && git checkout 6f1f3df809762637b70ad2c5374f5adacb31267c
       - name: Install deps
         run: |
           cd upstream
@@ -32,6 +33,13 @@ jobs:
           unset GITHUB_WORKSPACE
           source ./build.sh build ${{ inputs.target }}
           echo "RELEASE_VERSION=$_RELEASE_VERSION_" >> $GITHUB_ENV
+      - name: Verify artifacts
+        run: |
+          set -e
+          test -d upstream/bin
+          find upstream/bin -type f -exec sha256sum {} \; | tee upstream/bin/SHA256SUMS.txt
+          grep -qi "${{ inputs.target }}" upstream/bin/SHA256SUMS.txt || { echo "FAIL: no artifact for target"; exit 1; }
+          echo "upstream=6f1f3df809762637b70ad2c5374f5adacb31267c target=${{ inputs.target }}" > upstream/bin/PROVENANCE.txt
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
