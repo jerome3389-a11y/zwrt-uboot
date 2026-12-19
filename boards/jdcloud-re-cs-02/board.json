@@ -1,0 +1,22 @@
+{
+  "board": "jdcloud-re-cs-02",
+  "model": "JDCloud/京东云 AX6600 雅典娜 RE-CS-02",
+  "soc": "IPQ6010",
+  "ram": "1/2/4 GiB",
+  "flash": {
+    "type": "eMMC",
+    "size": null,
+    "ecc_bits": null
+  },
+  "upstream_target": "jdcloud_re-cs-02",
+  "partitions": [],
+  "slots": {
+    "mechanism": null
+  },
+  "button": {
+    "gpio": null,
+    "hold_ms": null
+  },
+  "recovery_address": null,
+  "status": "upstream build target only"
+}
